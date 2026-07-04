@@ -1,0 +1,97 @@
+<div class="favorites-page flex flex-col gap-xl animate-slide-in-up">
+  <!-- Top Section: Favorite Drivers Grid -->
+  <div class="drivers-section flex flex-col gap-md">
+    <div class="grid-flex grid-3">
+      @for (driver of favoriteDrivers(); track driver.name) {
+        <div class="card driver-card flex flex-col justify-between relative overflow-hidden">
+          <!-- Large Watermark Number in background -->
+          <div class="watermark-number mono select-none">{{ driver.number }}</div>
+
+          <div class="card-content-top z-10 flex flex-col">
+            <div class="flex flex-row flex-between items-start">
+              <div class="flex flex-col">
+                <h3 class="driver-name text-primary font-bold">{{ driver.name }}</h3>
+                <span class="driver-team label-sm text-secondary">{{ driver.team }}</span>
+              </div>
+              
+              <!-- Live Position Badge -->
+              <span class="position-badge mono font-bold">{{ driver.positionLabel }}</span>
+            </div>
+          </div>
+
+          <div class="card-content-bottom z-10 flex flex-col gap-md">
+            <div class="flex flex-row flex-between items-end">
+              <div class="flex flex-col gap-xs">
+                <span class="label-sm text-tertiary font-semibold">Saison-Punkte</span>
+                <span class="points-val mono font-bold text-primary">{{ driver.points }}</span>
+              </div>
+              <div class="flex flex-col items-end gap-xs">
+                <span class="label-sm text-tertiary font-semibold">Letzte Runde</span>
+                <span class="lap-time mono font-bold {{ driver.timeColorClass || 'text-primary' }}">{{ driver.lastLap }}</span>
+              </div>
+            </div>
+
+            <!-- Underline Team Progress Bar -->
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill {{ driver.teamColorClass }}" [style.width.%]="driver.progressPercent"></div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Add Driver Card -->
+      <div class="card add-driver-card flex flex-col flex-center text-center">
+        <div class="add-icon-container flex flex-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </div>
+        <h4 class="add-title text-primary font-bold">Fahrer hinzufügen</h4>
+        <p class="add-desc text-secondary">Favoriten verwalten und Live-Telemetrie verfolgen</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section: Recently Observed Tracks -->
+  <div class="recent-section flex flex-col gap-md">
+    <div class="section-header flex flex-row flex-between items-baseline">
+      <h3 class="section-title text-primary font-bold">Zuletzt beobachtet</h3>
+      <a href="#" class="view-all-link label-sm">Alle ansehen</a>
+    </div>
+
+    <div class="data-table">
+      <div class="table-header">
+        <div class="header-cell col-strecke">STRECKE</div>
+        <div class="header-cell col-datum">DATUM</div>
+        <div class="header-cell col-sieger">SIEGER</div>
+        <div class="header-cell col-status">TELEMETRIE-STATUS</div>
+      </div>
+
+      <div class="table-body">
+        @for (track of recentTracks(); track track.name) {
+          <div class="table-row flex flex-row items-center">
+            <div class="cell col-strecke font-semibold text-primary">{{ track.name }}</div>
+            <div class="cell col-datum mono text-secondary">{{ track.date }}</div>
+            <div class="cell col-sieger mono text-secondary">{{ track.winner }}</div>
+            <div class="cell col-status">
+              <span class="telemetry-status {{ track.status }}">
+                <span class="status-dot"></span>
+                <span class="status-text font-bold">{{ track.statusLabel }}</span>
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Telemetry Action Button in Bottom Right -->
+  <button class="floating-telemetry-btn flex flex-center" title="Telemetrie Übersicht">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+    </svg>
+  </button>
+</div>

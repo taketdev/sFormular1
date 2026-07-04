@@ -1,0 +1,336 @@
+@import '../../styles/variables';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.favorites-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  width: 100%;
+  height: 100%;
+}
+
+// ===== LOCAL LAYOUT & FLEXBOX UTILITIES =====
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { align-items: center; justify-content: space-between; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-baseline { align-items: baseline; }
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+.z-10 { z-index: 10; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-secondary { color: $color-text-secondary; }
+.text-tertiary { color: $color-text-tertiary; }
+.text-primary { color: $color-text-primary; }
+.mono { font-family: $font-family-mono; }
+
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+
+.grid-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+
+  &.grid-3 {
+    & > * {
+      flex: 1 1 calc(33.333% - $spacing-lg * 2 / 3);
+      min-width: 280px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid-flex {
+    &.grid-3 > * {
+      flex: 1 1 calc(50% - $spacing-lg / 2);
+      min-width: 280px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-flex {
+    &.grid-3 > * {
+      flex: 1 1 100%;
+      min-width: auto;
+    }
+  }
+}
+
+// ===== DRIVER CARD STYLING =====
+.driver-card {
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  padding: $spacing-md $spacing-lg !important; // 16px top/bottom, 24px left/right
+  background-color: $color-surface-container;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-border-hover;
+    box-shadow: $shadow-modal;
+  }
+}
+
+.watermark-number {
+  position: absolute;
+  right: 8px;
+  top: -10px;
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.02);
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.driver-name {
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.driver-team {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.position-badge {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: $color-text-primary;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: $radius-base;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.points-val,
+.lap-time {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.text-highlight-coral {
+  color: #ff9e9e !important;
+}
+
+// Team color fills for progress bars
+.progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: $radius-full;
+
+  &.redbull-theme { background-color: #3b82f6; }   // Blue
+  &.mclaren-theme { background-color: #ea580c; }   // Orange
+  &.ferrari-theme { background-color: #dc2626; }   // Red
+  &.mercedes-theme { background-color: #0d9488; }  // Teal
+}
+
+// ===== ADD DRIVER CARD STYLING =====
+.add-driver-card {
+  border: 1px dashed $color-border-primary;
+  background-color: rgba(255, 255, 255, 0.01) !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 190px;
+  cursor: pointer;
+  padding: $spacing-lg !important;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.02) !important;
+
+    .add-icon-container {
+      border-color: $color-primary;
+      color: $color-primary;
+      background-color: rgba(255, 255, 255, 0.05);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.add-icon-container {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-primary;
+  background-color: rgba(255, 255, 255, 0.02);
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+  transition: all $transition-fast;
+}
+
+.add-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.add-desc {
+  font-size: 12px;
+  margin-top: $spacing-xs;
+  max-width: 180px;
+  line-height: 1.45;
+}
+
+// ===== BOTTOM SECTION STYLING =====
+.recent-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.view-all-link {
+  color: $color-primary;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+// Table alignments
+.col-strecke {
+  flex: 2;
+}
+.col-datum {
+  width: 130px;
+  flex-shrink: 0;
+}
+.col-sieger {
+  width: 150px;
+  flex-shrink: 0;
+}
+.col-status {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+// Telemetry Status Badge
+.telemetry-status {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    flex-shrink: 0;
+  }
+
+  &.archived {
+    color: #10b981;
+
+    .status-dot {
+      background-color: #10b981;
+    }
+  }
+
+  &.live {
+    color: $color-text-primary;
+
+    .status-dot {
+      background-color: $color-primary;
+      animation: pulse-live 1.8s ease-in-out infinite;
+      box-shadow: 0 0 6px $color-primary;
+    }
+  }
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+// Floating action button
+.floating-telemetry-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  background-color: $color-primary;
+  color: $color-on-primary;
+  border-radius: $radius-base;
+  border: none;
+  box-shadow: $shadow-modal;
+  cursor: pointer;
+  transition: all $transition-fast;
+  z-index: 100;
+
+  &:hover {
+    background-color: $color-text-primary;
+    transform: translateY(-2px);
+  }
+
+  svg {
+    transition: transform $transition-fast;
+  }
+}
+
+// Mobile responsive overrides for table
+@media (max-width: 768px) {
+  .col-sieger {
+    display: none;
+  }
+  .col-datum {
+    width: 100px;
+  }
+  .col-status {
+    width: 120px;
+  }
+  .floating-telemetry-btn {
+    bottom: 16px;
+    right: 16px;
+  }
+}

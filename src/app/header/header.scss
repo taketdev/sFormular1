@@ -143,6 +143,80 @@
   max-width: 260px;
 }
 
+// ===== LOCAL LAYOUT & FLEXBOX UTILITIES =====
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+
+// ===== HEADER TYPOGRAPHY =====
+.header-title {
+  font-family: $font-family-default;
+  font-size: 20px;
+  font-weight: 700;
+  color: $color-text-primary;
+  line-height: 1;
+}
+
+.header-subtitle {
+  font-family: $font-family-default;
+  font-size: 13px;
+  color: $color-text-secondary;
+  margin-left: 8px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// ===== FAVORITES HEADER LAYOUT =====
+.header-divider-vertical {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  margin: 0 $spacing-sm;
+  flex-shrink: 0;
+}
+
+.header-subtitle-text {
+  font-family: $font-family-default;
+  font-size: 14px;
+  color: $color-text-secondary;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.btn-edit-header {
+  background-color: transparent;
+  border: 1px solid $color-border-primary;
+  color: $color-text-primary;
+  border-radius: $radius-base;
+  padding: 6px 14px;
+  font-family: $font-family-default;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-base;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-right: $spacing-xs;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: $color-border-hover;
+  }
+
+  .edit-icon {
+    width: 14px;
+    height: 14px;
+    color: $color-text-secondary;
+  }
+}
+
 @media (max-width: 768px) {
   .search_box_right {
     display: none;

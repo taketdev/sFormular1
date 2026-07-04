@@ -14,6 +14,14 @@ export class Header {
     return this.router.url.includes('/champstanding');
   }
 
+  isCalendarPage(): boolean {
+    return this.router.url.includes('/calendar');
+  }
+
+  isFavoritesPage(): boolean {
+    return this.router.url.includes('/favorites');
+  }
+
   isTeamsTab(): boolean {
     return this.router.url.includes('tab=teams');
   }

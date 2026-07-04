@@ -1,0 +1,338 @@
+@import '../../styles/variables';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  width: 100%;
+  height: 100%;
+}
+
+// ===== LOCAL LAYOUT & FLEXBOX UTILITIES =====
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { align-items: center; justify-content: space-between; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-secondary { color: $color-text-secondary; }
+.text-tertiary { color: $color-text-tertiary; }
+.text-primary { color: $color-text-primary; }
+.mono { font-family: $font-family-mono; }
+
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+
+.section-header {
+  display: flex;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px solid $color-border-primary;
+}
+
+// Tab titles matching the height/size of standings/dashboard section titles
+.tab-title {
+  font-family: $font-family-default;
+  font-size: $font-size-headline-md; // 24px
+  font-weight: $font-weight-600;
+  color: $color-text-secondary;
+  text-decoration: none;
+  position: relative;
+  transition: color $transition-base;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+
+  &.active {
+    color: $color-text-primary;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -$spacing-lg - 1px; // -25px (overlay the parent border-bottom)
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #ffffff; // White active underline
+    }
+  }
+}
+
+.grid-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+
+  &.grid-3 {
+    & > * {
+      flex: 1 1 calc(33.333% - $spacing-lg * 2 / 3);
+      min-width: 280px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid-flex {
+    &.grid-3 > * {
+      flex: 1 1 calc(50% - $spacing-lg / 2);
+      min-width: 280px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-flex {
+    &.grid-3 > * {
+      flex: 1 1 100%;
+      min-width: auto;
+    }
+  }
+}
+
+// Calendar Card styling
+.calendar-card {
+  min-height: 200px;
+  padding: $spacing-md $spacing-lg !important; // 16px top/bottom, 24px left/right
+  background-color: $color-surface-container;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-border-hover;
+    box-shadow: $shadow-modal;
+  }
+
+  &.placeholder-card {
+    border: 1px dashed $color-border-primary;
+    background-color: rgba(255, 255, 255, 0.01) !important;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: default;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+  }
+}
+
+.race-date {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+// Status badges
+.status-badge {
+  font-family: $font-family-default;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: $radius-base;
+  letter-spacing: 0.05em;
+  line-height: 1;
+
+  &.absolviert {
+    background-color: rgba(244, 63, 94, 0.15); // Dark red/coral accent
+    color: #f43f5e;
+  }
+
+  &.demnaechst {
+    background-color: rgba(96, 165, 250, 0.15); // Light blue
+    color: #60a5fa;
+  }
+
+  &.bevorstehend {
+    background-color: rgba(255, 255, 255, 0.06); // Dark gray/white translucent
+    color: $color-text-secondary;
+  }
+}
+
+.race-name {
+  font-size: 24px;
+  margin-top: $spacing-sm;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.track-info-row {
+  margin-top: $spacing-xs;
+}
+
+.flag-placeholder {
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.circuit-name {
+  font-size: 14px;
+}
+
+// Edge-to-edge card divider
+.divider-horizontal {
+  height: 1px;
+  background-color: $color-border-secondary;
+  margin: $spacing-md 0;
+  width: calc(100% + #{$spacing-lg * 2});
+  margin-left: -$spacing-lg;
+}
+
+.card-footer-custom {
+  min-height: 32px;
+}
+
+.winner-info {
+  display: flex;
+  align-items: center;
+
+  .trophy-icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.8;
+    margin-right: $spacing-xs;
+  }
+
+  .winner-name {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+}
+
+.details-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: $color-primary;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.time-info {
+  color: $color-text-secondary;
+
+  svg {
+    color: $color-text-tertiary;
+  }
+
+  .time-text {
+    font-size: 12px;
+  }
+}
+
+.btn-primary-custom {
+  background-color: $color-primary;
+  color: $color-on-primary;
+  border: none;
+  border-radius: $radius-base;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $color-text-primary;
+  }
+}
+
+.calendar-add {
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  svg {
+    color: $color-text-tertiary;
+    transition: color $transition-fast;
+  }
+
+  &:hover {
+    color: $color-text-primary;
+
+    svg {
+      color: $color-text-primary;
+    }
+  }
+
+  .calendar-text {
+    font-size: 12px;
+  }
+}
+
+// ===== SESSIONS TAB STYLING =====
+.sessions-container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sessions-header {
+  .session-title {
+    font-size: 20px;
+    margin: 0;
+  }
+  .session-subtitle {
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// Table alignments
+.col-session {
+  flex: 2;
+}
+.col-date {
+  width: 120px;
+  flex-shrink: 0;
+}
+.col-time {
+  width: 140px;
+  flex-shrink: 0;
+}
+.col-status {
+  width: 150px;
+  flex-shrink: 0;
+}
+.col-winner {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+// Mobile responsive overrides for sessions table
+@media (max-width: 768px) {
+  .col-winner {
+    display: none;
+  }
+  .col-time {
+    width: 110px;
+  }
+  .col-date {
+    width: 90px;
+  }
+  .col-status {
+    width: 120px;
+  }
+}

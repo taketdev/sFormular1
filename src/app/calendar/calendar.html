@@ -1,1 +1,115 @@
-<p>calendar works!</p>
+<div class="calendar-page flex flex-col gap-lg animate-slide-in-up">
+  <!-- Section Header (Tabs) matching the height and size of dashboard/standings section headers -->
+  <div class="section-header flex flex-row flex-between">
+    <div class="flex flex-row gap-lg">
+      <a routerLink="/calendar" [queryParams]="{tab: 'rennen'}" [class.active]="activeTab() === 'rennen'" class="tab-title">Rennen</a>
+      <a routerLink="/calendar" [queryParams]="{tab: 'sessions'}" [class.active]="activeTab() === 'sessions'" class="tab-title">Sessions</a>
+    </div>
+  </div>
+
+  @if (activeTab() === 'rennen') {
+    <!-- Calendar Cards Grid -->
+    <div class="grid-flex grid-3">
+      @for (race of racesList(); track race.title) {
+        <div class="card calendar-card flex flex-col justify-between">
+          <div class="card-content-top flex flex-col">
+            <!-- Card Header: Date & Status Badge -->
+            <div class="card-top flex flex-row flex-between items-center">
+              <span class="race-date mono text-secondary font-bold">{{ race.date }}</span>
+              <span class="status-badge {{ race.status }}">{{ race.badge }}</span>
+            </div>
+
+            <!-- Card Body: GP Title & Track -->
+            <div class="card-body flex flex-col gap-sm">
+              <h2 class="race-name text-primary font-bold">{{ race.title }}</h2>
+              <div class="track-info-row flex flex-row items-center gap-sm">
+                <!-- Flag Emoji Placeholder -->
+                <span class="flag-placeholder">{{ race.flag }}</span>
+                <span class="circuit-name text-secondary">{{ race.circuit }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Area (contains Divider and Footer Action) -->
+          <div class="card-content-bottom flex flex-col">
+            <!-- Divider Line -->
+            <div class="divider-horizontal"></div>
+
+            <!-- Card Footer -->
+            <div class="card-footer-custom flex flex-row flex-between items-center">
+              @if (race.status === 'absolviert') {
+                <div class="winner-info flex flex-row items-center gap-xs">
+                  <img class="trophy-icon" src="/assets/icons/trophy.svg" alt="Trophy icon">
+                  <span class="winner-name font-bold">{{ race.winner }}</span>
+                </div>
+                <a href="#" class="details-link label-sm">DETAILS</a>
+              } @else if (race.status === 'demnaechst') {
+                <div class="time-info flex flex-row items-center gap-xs text-secondary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span class="time-text label-sm font-semibold">{{ race.timeInfo }}</span>
+                </div>
+                <button class="btn-primary-custom label-sm">ANMELDEN</button>
+              } @else if (race.status === 'bevorstehend') {
+                <div class="calendar-add flex flex-row items-center gap-xs text-secondary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span class="calendar-text label-sm font-semibold">Kalender-Termin</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Card 6: Empty Placeholder -->
+      <div class="card calendar-card placeholder-card flex flex-center">
+        <span class="placeholder-text text-tertiary">Weitere Termine folgen...</span>
+      </div>
+    </div>
+  } @else {
+    <!-- Sessions Content Tab -->
+    <div class="sessions-container flex flex-col gap-md">
+      <div class="sessions-header flex flex-col gap-xs">
+        <h3 class="session-title text-primary font-bold">Australian Grand Prix</h3>
+        <p class="session-subtitle text-secondary">Geplante Sessions für das kommende Rennwochenende im Albert Park.</p>
+      </div>
+
+      <div class="data-table">
+        <div class="table-header">
+          <div class="header-cell col-session">SESSION</div>
+          <div class="header-cell col-date">DATUM</div>
+          <div class="header-cell col-time">ZEIT</div>
+          <div class="header-cell col-status">STATUS</div>
+          <div class="header-cell col-winner">SIEGER</div>
+        </div>
+
+        <div class="table-body">
+          @for (session of sessionsList(); track session.name) {
+            <div class="table-row flex flex-row items-center">
+              <div class="cell col-session font-bold text-primary">{{ session.name }}</div>
+              <div class="cell col-date mono text-secondary">{{ session.date }}</div>
+              <div class="cell col-time mono text-secondary">{{ session.time }}</div>
+              <div class="cell col-status">
+                <span class="status-badge {{ session.status }}">{{ session.statusLabel }}</span>
+              </div>
+              <div class="cell col-winner mono font-bold text-primary">
+                @if (session.winner) {
+                  {{ session.winner }}
+                } @else {
+                  -
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -5,6 +5,17 @@
                 <span class="header-title">Weltmeisterschaftsstand</span>
                 <span class="header-subtitle"> Saison 2024 &bull; 24 Runden</span>
             </div>
+        } @else if (isCalendarPage()) {
+            <div class="header-title-group flex flex-row items-center">
+                <span class="header-title">Season 2024</span>
+                <span class="header-subtitle"> Rennkalender &bull; 24 Runden</span>
+            </div>
+        } @else if (isFavoritesPage()) {
+            <div class="header-title-group flex flex-row items-center gap-sm">
+                <span class="header-title">Meine Favoriten</span>
+                <div class="header-divider-vertical"></div>
+                <span class="header-subtitle-text">4 Aktive Verfolgungen</span>
+            </div>
         } @else {
             <div class="search_box">
                 <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -17,7 +28,7 @@
     </div>
 
     <div class="header_right">
-        @if (isStandingsPage()) {
+        @if (isStandingsPage() || isCalendarPage()) {
             <div class="search_box search_box_right">
                 <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -28,6 +39,16 @@
         }
 
         <div class="header_actions">
+            @if (isFavoritesPage()) {
+                <button class="btn-edit-header flex flex-row items-center gap-xs">
+                    <svg class="edit-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span>Bearbeiten</span>
+                </button>
+            }
+
             <button class="icon_btn">
                 <img src="/assets/icons/bell.svg" alt="Notifications">
             </button>
