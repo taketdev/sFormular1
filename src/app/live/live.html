@@ -1,0 +1,171 @@
+<div class="live-page flex flex-row gap-lg animate-slide-in-up">
+  <!-- Left Column: Spa-Francorchamps Live Track Map -->
+  <div class="track-column flex flex-col flex-1 relative card">
+    <div class="track-canvas-container flex flex-center flex-1">
+      <!-- Glowing SVG Track Map of Spa-Francorchamps -->
+      <svg class="track-map-svg" viewBox="0 0 500 500" fill="none" stroke="currentColor">
+        <!-- Define Neon Glow Filter -->
+        <defs>
+          <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Glow track background -->
+        <path d="M 400 380 
+                 C 420 380, 440 390, 440 410 
+                 C 440 430, 410 450, 390 450 
+                 C 370 450, 350 440, 340 420 
+                 C 320 380, 290 320, 270 280 
+                 C 250 240, 220 200, 180 160 
+                 L 90 90 
+                 C 70 70, 50 80, 60 100 
+                 L 80 130 
+                 C 90 145, 110 150, 120 170 
+                 C 130 190, 140 220, 130 240 
+                 C 120 260, 100 270, 100 295 
+                 C 100 320, 120 350, 150 370 
+                 C 180 390, 210 390, 230 360 
+                 L 260 320 
+                 C 275 300, 295 300, 310 320 
+                 L 330 350 
+                 C 345 370, 370 380, 400 380 Z" 
+              class="track-glow-line"
+              filter="url(#neon-glow)"/>
+
+        <!-- Foreground track path -->
+        <path d="M 400 380 
+                 C 420 380, 440 390, 440 410 
+                 C 440 430, 410 450, 390 450 
+                 C 370 450, 350 440, 340 420 
+                 C 320 380, 290 320, 270 280 
+                 C 250 240, 220 200, 180 160 
+                 L 90 90 
+                 C 70 70, 50 80, 60 100 
+                 L 80 130 
+                 C 90 145, 110 150, 120 170 
+                 C 130 190, 140 220, 130 240 
+                 C 120 260, 100 270, 100 295 
+                 C 100 320, 120 350, 150 370 
+                 C 180 390, 210 390, 230 360 
+                 L 260 320 
+                 C 275 300, 295 300, 310 320 
+                 L 330 350 
+                 C 345 370, 370 380, 400 380 Z" 
+              class="track-main-line"/>
+      </svg>
+
+      <!-- Live Floating Driver Bubble 1: Max Verstappen -->
+      <div class="driver-bubble ver-bubble flex flex-row items-center">
+        <div class="bubble-number redbull-bg">1</div>
+        <div class="bubble-tag">VER</div>
+      </div>
+
+      <!-- Live Floating Driver Bubble 2: Lewis Hamilton -->
+      <div class="driver-bubble ham-bubble flex flex-row items-center">
+        <div class="bubble-number mercedes-bg">44</div>
+        <div class="bubble-tag">HAM</div>
+      </div>
+
+      <!-- Live Floating Driver Bubble 3: Charles Leclerc -->
+      <div class="driver-bubble lec-bubble flex flex-row items-center">
+        <div class="bubble-number ferrari-bg">16</div>
+        <div class="bubble-tag">LEC</div>
+      </div>
+    </div>
+
+    <!-- Weather & Track Telemetry Box (Bottom Left) -->
+    <div class="weather-box flex flex-col gap-sm">
+      <div class="weather-row flex flex-row flex-between">
+        <span class="weather-label label-sm">STRECKENTEMP.</span>
+        <span class="weather-val mono font-bold">42 °C</span>
+      </div>
+      <div class="weather-row flex flex-row flex-between">
+        <span class="weather-label label-sm">LUFTTEMP.</span>
+        <span class="weather-val mono font-bold">24 °C</span>
+      </div>
+      <div class="weather-row flex flex-row flex-between">
+        <span class="weather-label label-sm">REGENRISIKO</span>
+        <span class="weather-val mono font-bold">15%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Live Leaderboard Panel -->
+  <div class="leaderboard-column flex flex-col gap-md">
+    <div class="leaderboard-header flex flex-row flex-between items-center">
+      <h3 class="panel-title font-bold text-primary">Live Leaderboard</h3>
+      <div class="live-indicator flex flex-row items-center gap-xs">
+        <span class="pulse-dot"></span>
+        <span class="live-text font-bold">LIVE</span>
+      </div>
+    </div>
+
+    <div class="data-table">
+      <div class="table-header">
+        <div class="header-cell col-pos">POS</div>
+        <div class="header-cell col-nr">NR.</div>
+        <div class="header-cell col-fahrer">FAHRER</div>
+        <div class="header-cell col-luecke">LÜCKE</div>
+        <div class="header-cell col-intervall">INTERVALL</div>
+      </div>
+
+      <div class="table-body">
+        @for (driver of leaderboardDrivers(); track driver.lastName) {
+          <div class="table-row flex flex-row items-center">
+            <!-- Left team vertical accent line -->
+            <div class="row-team-accent {{ driver.teamColorClass }}"></div>
+
+            <div class="cell col-pos mono">{{ driver.pos }}</div>
+            <div class="cell col-nr mono text-secondary">{{ driver.nr }}</div>
+            
+            <div class="cell col-fahrer flex flex-col justify-center">
+              <div class="driver-name-row flex flex-row items-center gap-xs">
+                <span class="driver-fullname text-primary font-bold">
+                  {{ driver.firstName }} <span class="uppercase">{{ driver.lastName }}</span>
+                </span>
+                @if (driver.hasRadio) {
+                  <svg class="radio-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                  </svg>
+                }
+              </div>
+              <span class="driver-team-text text-secondary">{{ driver.team }}</span>
+            </div>
+
+            <!-- Gap (Lücke) column -->
+            <div class="cell col-luecke mono font-semibold {{ driver.pos === '01' ? 'text-tertiary' : 'text-error' }}">
+              {{ driver.gap }}
+            </div>
+
+            <!-- Interval column -->
+            <div class="cell col-intervall mono text-secondary">
+              {{ driver.interval }}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Sector Times Panel (Legend at Bottom Right) -->
+    <div class="sectors-footer flex flex-row items-center gap-md">
+      <div class="sector-item flex flex-col gap-xs flex-1">
+        <span class="sector-label label-sm">SEKTOR 1</span>
+        <div class="sector-bar bar-purple"></div>
+      </div>
+      <div class="sector-item flex flex-col gap-xs flex-1">
+        <span class="sector-label label-sm">SEKTOR 2</span>
+        <div class="sector-bar bar-gold"></div>
+      </div>
+      <div class="sector-item flex flex-col gap-xs flex-1">
+        <span class="sector-label label-sm">SEKTOR 3</span>
+        <div class="sector-bar bar-purple-light"></div>
+      </div>
+    </div>
+  </div>
+</div>

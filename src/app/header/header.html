@@ -16,6 +16,26 @@
                 <div class="header-divider-vertical"></div>
                 <span class="header-subtitle-text">4 Aktive Verfolgungen</span>
             </div>
+        } @else if (isLivePage()) {
+            <div class="header-title-group flex flex-col items-start justify-center">
+                <span class="header-pretitle label-sm text-tertiary">GROSSER PREIS VON BELGIEN</span>
+                <span class="header-title">Spa-Francorchamps</span>
+            </div>
+            
+            <div class="header-live-stats flex flex-row items-center gap-lg">
+                <div class="header-stat-item flex flex-col">
+                    <span class="stat-label label-sm text-tertiary">RUNDE</span>
+                    <span class="stat-value mono text-primary font-bold">44 / 44</span>
+                </div>
+                <div class="header-stat-item flex flex-col">
+                    <span class="stat-label label-sm text-tertiary">LEADER</span>
+                    <span class="stat-value mono text-blue-accent font-bold">VERSTAPPEN</span>
+                </div>
+                <div class="header-stat-item flex flex-col">
+                    <span class="stat-label label-sm text-tertiary">ABSTAND P2</span>
+                    <span class="stat-value mono text-primary font-bold">+12.402s</span>
+                </div>
+            </div>
         } @else {
             <div class="search_box">
                 <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -29,6 +49,14 @@
 
     <div class="header_right">
         @if (isStandingsPage() || isCalendarPage()) {
+            <div class="search_box search_box_right">
+                <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Search for data, drivers or tracks...">
+            </div>
+        } @else if (isLivePage()) {
             <div class="search_box search_box_right">
                 <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>

@@ -1,0 +1,374 @@
+@import '../../styles/variables';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.live-page {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-lg;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+// ===== LOCAL LAYOUT & FLEXBOX UTILITIES =====
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { align-items: center; justify-content: space-between; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.text-secondary { color: $color-text-secondary; }
+.text-tertiary { color: $color-text-tertiary; }
+.text-primary { color: $color-text-primary; }
+.text-error { color: #f43f5e !important; } // Red highlight for gap times
+.mono { font-family: $font-family-mono; }
+
+.gap-xs { gap: $spacing-xs; }
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+.uppercase { text-transform: uppercase; }
+
+// ===== LEFT COLUMN: TRACK MAP PANEL =====
+.track-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-surface-container;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  height: 100%;
+  min-height: 0;
+}
+
+.track-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.track-map-svg {
+  width: 80%;
+  height: 80%;
+  max-height: 400px;
+  color: transparent;
+  transform: rotate(-5deg);
+}
+
+.track-glow-line {
+  stroke: rgba(193, 196, 230, 0.04);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track-main-line {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Driver bubbles on track map
+.driver-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 20;
+}
+
+.ver-bubble {
+  left: 20%;
+  top: 50%;
+}
+
+.ham-bubble {
+  left: 21%;
+  top: 58%;
+}
+
+.lec-bubble {
+  left: 28%;
+  top: 67%;
+}
+
+.bubble-number {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 2;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+
+  &.redbull-bg { background-color: #3b82f6; }
+  &.mercedes-bg { background-color: #0d9488; }
+  &.ferrari-bg { background-color: #dc2626; }
+}
+
+.bubble-tag {
+  background-color: rgba(12, 15, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: none;
+  padding: 1px 6px 1px 10px;
+  margin-left: -6px;
+  border-top-right-radius: $radius-base;
+  border-bottom-right-radius: $radius-base;
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 1;
+}
+
+// Weather box
+.weather-box {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 220px;
+  background-color: rgba(12, 15, 15, 0.85);
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  z-index: 30;
+}
+
+.weather-row {
+  padding: 2px 0;
+}
+
+// ===== RIGHT COLUMN: LIVE LEADERBOARD =====
+.leaderboard-column {
+  width: 420px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  height: 100%;
+  min-height: 0;
+}
+
+.panel-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+// Pulsing live indicator
+.live-indicator {
+  color: #f43f5e;
+  font-size: 12px;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #f43f5e;
+  box-shadow: 0 0 8px #f43f5e;
+  animation: pulse-live 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+// Table alignments & team accents
+.table-row {
+  position: relative;
+  padding-left: $spacing-lg !important; // Leave room for left vertical team accent
+  min-height: 52px;
+}
+
+.row-team-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+
+  &.redbull-stripe { background-color: #3b82f6; }
+  &.mercedes-stripe { background-color: #0d9488; }
+  &.ferrari-stripe { background-color: #dc2626; }
+  &.mclaren-stripe { background-color: #ea580c; }
+}
+
+.col-pos {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.col-nr {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.col-fahrer {
+  flex: 1.5;
+  min-width: 0;
+}
+
+.col-luecke {
+  width: 80px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.col-intervall {
+  width: 80px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: $spacing-sm;
+}
+
+.driver-fullname {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-text-primary;
+  white-space: normal;
+}
+
+.driver-team-text {
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.radio-icon {
+  color: $color-primary;
+  opacity: 0.85;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+// Sector times legend footer
+.sectors-footer {
+  background-color: $color-surface-container;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+}
+
+.sector-bar {
+  height: 4px;
+  border-radius: $radius-full;
+  width: 100%;
+  margin-top: $spacing-xs;
+
+  &.bar-purple { background-color: #a855f7; }
+  &.bar-gold { background-color: #eab308; }
+  &.bar-purple-light { background-color: #c084fc; }
+}
+
+// ===== DESKTOP ONLY VIEWPORT HEIGHT CONSTRAINTS =====
+@media (min-width: 1025px) {
+  :host {
+    height: calc(100vh - 112px);
+    max-height: calc(100vh - 112px);
+    overflow: hidden;
+  }
+
+  .live-page {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .track-column {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .track-canvas-container {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .leaderboard-column {
+    height: 100%;
+    min-height: 0;
+
+    .data-table {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: $color-surface-container;
+    }
+
+    .table-body {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
+  }
+}
+
+// ===== RESPONSIVE MEDIA QUERIES =====
+@media (max-width: 1024px) {
+  .live-page {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .leaderboard-column {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+
+    .data-table {
+      flex: none;
+      height: auto;
+      min-height: auto;
+    }
+
+    .table-body {
+      flex: none;
+      height: auto;
+      overflow-y: visible;
+    }
+  }
+
+  .track-column {
+    height: auto;
+    min-height: 400px;
+  }
+
+  .track-canvas-container {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-intervall {
+    display: none;
+  }
+
+  .col-luecke {
+    width: 120px;
+  }
+}

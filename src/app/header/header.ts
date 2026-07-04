@@ -22,6 +22,10 @@ export class Header {
     return this.router.url.includes('/favorites');
   }
 
+  isLivePage(): boolean {
+    return this.router.url.includes('/live');
+  }
+
   isTeamsTab(): boolean {
     return this.router.url.includes('tab=teams');
   }

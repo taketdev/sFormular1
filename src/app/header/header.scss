@@ -170,6 +170,45 @@
   white-space: nowrap;
 }
 
+// ===== LIVE HEADER LAYOUT =====
+.header-pretitle {
+  font-family: $font-family-default;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: $color-text-tertiary;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.header-live-stats {
+  margin-left: 48px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px; // Increased gap to spread stats apart
+
+  .header-stat-item {
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: $color-text-tertiary;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      margin-top: 2px;
+      line-height: 1.1;
+
+      &.text-blue-accent {
+        color: #60a5fa !important;
+      }
+    }
+  }
+}
+
 // ===== FAVORITES HEADER LAYOUT =====
 .header-divider-vertical {
   width: 1px;
